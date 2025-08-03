@@ -1,0 +1,19 @@
+resource "azurerm_managed_disk" "os_disk" {
+  count                = 3
+  name                 = "${var.prefix}-Disk-${count.index+1}" #[Test-env-Disk-1],2,3
+  location             = var.location
+  resource_group_name  = azurerm_resource_group.ResourceGroup.name
+  storage_account_type = "Standard_LRS"
+  create_option        = "FromImage"
+  disk_size_gb         = 40
+  #image_reference_id   =
+}
+
+/*
+azurerm_managed_disk.os_disk.name = ["Test-env-Disk-1","2","3"]
+
+azurerm_managed_disk.os_disk[0].name = Test-env-Disk-1
+azurerm_managed_disk.os_disk[1].name = Test-env-Disk-2
+azurerm_managed_disk.os_disk[2].name = Test-env-Disk-3
+azurerm_managed_disk.os_disk[count.inde].name = Test-env-Disk-1
+*/
